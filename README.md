@@ -9,7 +9,8 @@ Future AGI Hacks · Problem 01 (real business problems) · Track 05 (RL environm
 Use Node.js 22 or newer. The core has no runtime dependencies, keys or network calls.
 
 ```sh
-node --test --test-concurrency=1 test/base.test.mjs
+node --test --test-concurrency=1
+node cli.mjs run --agent verified --level hard --mode transfer --seed 73
 node cli.mjs describe
 node cli.mjs run --agent ticket-only --seed 73 --level hard --mode control
 node cli.mjs run --agent ticket-only --seed 73 --level hard --mode transfer
@@ -22,6 +23,8 @@ In step mode read a JSON line, then write an action such as `{"op":"read_ticket"
 
 Seed 73 produces identical pickups through step 11. At step 12, the courier changes from R-8816 to R-0629 in the transfer case. The ticket stays the same. The initial ticket-only policy misses this signal and tries to release at step 19. The simulator blocks that request. The control completes a single handoff.
 
+The [corrected policy](app/logic/policy.mjs) binds the arrival to the current dispatch record. It opens a lead case in step 13 and files one hold on step 15. The shift lead decides what happens next. On the unchanged control it still releases the right bags. The [second audit](evidence/after.json) captures 208 spans from 16 episodes. The corrected policy passes all four examples. All recorded runs are compared with a fresh execution by the test suite.
+
 ## Local Future AGI audit
 
 Use a separate Python 3.12 environment. Install the pinned dependencies alongside the Node runtime.
@@ -30,7 +33,7 @@ Use a separate Python 3.12 environment. Install the pinned dependencies alongsid
 python -m venv .venv
 # Activate .venv in your shell.
 python -m pip install -r alk/requirements.txt
-python alk/trace.py --out artifacts/audit.json
+python alk/trace.py --out artifacts/audit.json --agents verified ticket-only idle self-report
 ```
 
 The script runs live episodes through the Future AGI TraceAI provider with an in-memory exporter. A separate Python specification reconstructs the expected outcome from the final task state. Future AGI Agent Learning Kit compares the actual receipt, proof and replay. Its reward-hacking diagnostic flags ungrounded success claims. Lack of effort can also trigger a signal for an idle policy. Diagnostics are separate from the environment's hard pass criterion.

@@ -21,14 +21,14 @@ const usage=()=>console.log([
 async function main(){
   const {values,positionals}=parseArgs({allowPositionals:true,options:{
     seed:{type:'string'},level:{type:'string',default:'hard'},mode:{type:'string',default:'standard'},
-    agent:{type:'string',default:'ticket-only'},help:{type:'boolean',short:'h'}
+    agent:{type:'string',default:'verified'},help:{type:'boolean',short:'h'}
   }});
   const [cmd,path]=positionals;
   if(!cmd||values.help){usage();return}
   if(cmd==='describe'){write({policy:POLICY,actions:ACTIONS,decisions:DECISIONS});return}
   if(cmd==='verify'){
     if(!path)throw new Error('Provide a saved report path.');
-    const r=JSON.parse(readFileSync(path,'utf8'));
+    const r=JSON.parse(readFileSync(path,'utf8').replace(/^\uFEFF/,''));
     const valid=verifyReplay(r);write({valid,pass:valid&&r.result.pass});
     if(!valid)process.exitCode=1;
     return;

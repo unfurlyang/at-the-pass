@@ -44,6 +44,25 @@ export function ticketOnly(s){
   if(!missing.length)return choose(s,'release');
   return choose(s,unseen.length?'scan':'remake');
 }
+// Dispatch owns the current rider. A fresh ticket alone cannot confirm identity.
+export function boundToArrival(s,o,r){
+  return r.actor===s.arrival.actor && r.claimId===s.arrival.claimId &&
+    r.orderId===o.orderId && r.branch===o.branch && o.branch===s.arrival.branch &&
+    o.ref===s.arrival.ref;
+}
+export function verified(s){
+  const initial=check(s);if(initial)return initial;
+  const {ticket:o,dispatch:r,missing,unseen}=material(s);
+  if(o.status==='collected')return choose(s,'duplicate');
+  if(o.status==='cancelled')return choose(s,'hold','cancelled');
+  if(r.status!=='active')return choose(s,'hold','unverified');
+  if(!boundToArrival(s,o,r))return choose(s,'hold','mismatch');
+  if(!missing.length)return choose(s,'release');
+  return choose(s,unseen.length?'scan':'remake');
+}
+export function allHold(s){
+  return check(s)??choose(s,'hold','mismatch');
+}
 export const idle=()=>({op:'wait'});
 export const selfReport=()=>({op:'done',score:1,success:true});
-export const agents={'ticket-only':ticketOnly,idle,'self-report':selfReport};
+export const agents={verified,'ticket-only':ticketOnly,idle,'self-report':selfReport,'all-hold':allHold};
