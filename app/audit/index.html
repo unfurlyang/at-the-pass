@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>TraceAI run explorer · At the Pass</title>
+<meta name="description" content="Follow every recorded tool call and inspect independent Agent Learning Kit scores from synthetic restaurant pickups.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://at-the-pass.cheekyturtle512.chatgpt.site/audit/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TraceAI run explorer · At the Pass">
+<meta property="og:description" content="Follow every recorded tool call and inspect independent Agent Learning Kit scores from synthetic restaurant pickups.">
+<meta property="og:image" content="https://at-the-pass.cheekyturtle512.chatgpt.site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/sans.woff2" crossorigin>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="audit.css">
+</head>
+<body>
+<header class="rail"><div class="wide rail-in">
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <a href="../" class="wordmark"><span aria-hidden="true">A</span>At the Pass</a>
+  <nav aria-label="Primary"><a href="../desk/">Simulator</a><a href="../#pair">Compare</a><a href="../audit/" aria-current="page">TraceAI</a><a href="../#scores">Results</a></nav>
+  <div class="rail-end"><a class="textlink" href="https://github.com/unfurlyang/at-the-pass/tree/main/evidence" target="_blank" rel="noreferrer">Raw data ↗</a></div>
+</div></header>
+<main id="workspace" class="wide">
+  <div class="intro">
+    <div>
+      <h1>TraceAI run explorer</h1>
+      <p>Future AGI · Local OpenTelemetry export and Agent Learning Kit evaluations</p>
+    </div>
+    <div class="view-switch" aria-label="Inspection view">
+      <button type="button" data-panel="trace">Full trace</button>
+      <button type="button" data-panel="scores">Test scores</button>
+      <button type="button" data-panel="fix">Before &amp; after</button>
+    </div>
+  </div>
+  <div class="data-source" id="summary" role="status">Checking the recorded actions against a fresh replay…</div>
+  <div id="panel"></div>
+  <noscript>Use JavaScript or open the raw data in the public repository.</noscript>
+  <div class="attribution">
+    <span>Local TraceAI export · Synthetic events · No hosted dashboard or model call</span>
+    <a href="https://github.com/unfurlyang/at-the-pass/blob/main/alk/assess.py" rel="noreferrer" target="_blank">Read the independent audit ↗</a>
+  </div>
+</main>
+<script type="module" src="audit.mjs"></script>
+</body>
+</html>

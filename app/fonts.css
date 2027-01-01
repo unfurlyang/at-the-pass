@@ -1,0 +1,17 @@
+@font-face{font-family:"IBM Plex Sans";src:url('./fonts/sans.woff2') format('woff2');font-style:normal;font-weight:400 700;font-stretch:85% 100%;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url('./fonts/mono400.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url('./fonts/mono500.woff2') format('woff2');font-style:normal;font-weight:500;font-display:swap}
+:root {
+  --p-bg: #ffffff; --p-surface: #f4f4f4; --p-ink: #111111; --p-muted: #6b6b6b;
+  --p-accent: #1a4be0; --p-accent-ink: #ffffff; --p-action: #1a4be0; --p-action-ink: #ffffff;
+  --p-inv-bg: #111111; --p-inv-surface: #1e1e1e; --p-inv-ink: #ffffff; --p-inv-muted: #9a9a9a;
+  --p-inv-accent: #ffffff; --p-inv-accent-ink: #111111; --p-inv-action: #ffffff; --p-inv-action-ink: #111111;
+  --font-display: "IBM Plex Sans", system-ui, sans-serif;
+  --font-text: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --ly-scale: 0.98;
+  --blue:#1a4be0;--inkblue:#102246;--bluewash:#e9efff;--good:#086648;--risk:#af3116;--sep:#dcdfe6;
+}

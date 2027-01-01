@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {verifyReplay} from '../app/logic/env.mjs';
 import {play} from '../app/logic/run.mjs';
 
-for(const file of ['baseline','after']){
+for(const file of ['baseline','after','challenge']){
   test('replay every recorded decision and reconcile TraceAI spans in '+file,()=>{
     const data=JSON.parse(readFileSync(new URL('../evidence/'+file+'.json',import.meta.url)));
     const seen=new Set();

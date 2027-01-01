@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Pickup simulator · At the Pass</title>
+<meta name="description" content="Test an agent on a changing pickup. Take over any step, replay the tools and inspect the final receipt.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://at-the-pass.cheekyturtle512.chatgpt.site/desk/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pickup simulator · At the Pass">
+<meta property="og:description" content="Test an agent on a changing pickup. Take over any step, replay the tools and inspect the final receipt.">
+<meta property="og:image" content="https://at-the-pass.cheekyturtle512.chatgpt.site/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="../fonts/sans.woff2" crossorigin>
+<link rel="stylesheet" href="../fonts.css">
+<link rel="stylesheet" href="../lab.css">
+<link rel="stylesheet" href="desk.css">
+<link rel="stylesheet" href="../art.css">
+</head>
+<body>
+<header class="rail"><div class="wide rail-in">
+  <a class="skip" href="#workspace">Skip to workspace</a>
+  <a href="../" class="wordmark"><span aria-hidden="true">A</span>At the Pass</a>
+  <nav aria-label="Primary"><a href="../desk/" aria-current="page">Simulator</a><a href="../#pair">Compare</a><a href="../audit/">TraceAI</a><a href="../#scores">Results</a></nav>
+  <div class="rail-end"><button type="button" data-do="help" class="quiet" id="help">Rules</button><a class="textlink" href="https://github.com/unfurlyang/at-the-pass" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+</div></header>
+<main id="workspace" class="wide">
+  <div class="intro">
+    <div><h1>Pickup simulator</h1><p>Resolve one order with a single verified receipt.</p></div>
+    <div class="intro-actions">
+      <button type="button" id="switch" data-do="switch">Take over</button>
+      <button type="button" id="link" data-do="link">Copy run link</button>
+    </div>
+  </div>
+  <section class="setup" aria-label="Set up an episode">
+    <label for="agent">Operator<select id="agent"></select></label>
+    <label for="task">Scenario<select id="task"></select></label>
+    <div class="seedbox">
+      <label for="seed">Order seed<input type="text" id="seed" inputmode="numeric" maxlength="10" pattern="[0-9]+" autocomplete="off" aria-describedby="seed-error"></label>
+      <button type="button" data-do="random" id="random">New order</button>
+    </div>
+    <div class="transport">
+      <button type="button" data-do="reset" id="reset" title="Reset this order" aria-label="Reset this order"></button>
+      <button type="button" data-do="step" id="step">Step</button>
+      <button type="button" data-do="finish" id="finish" title="Run to the end" aria-label="Run to the end"></button>
+      <button type="button" data-do="run" id="run" class="primary">Run agent</button>
+    </div>
+    <span id="seed-error" role="alert"></span>
+  </section>
+  <noscript>This simulator uses JavaScript. You can also run the public repository in Node.</noscript>
+  <div id="desk" class="desk">
+    <section class="ticket" aria-label="Pickup evidence">
+      <div class="ticket-hd"><span id="branch"></span><span id="time"></span></div>
+      <div id="ticket-content"></div>
+    </section>
+    <div id="middle">
+      <section class="shelf" aria-labelledby="shelf-title">
+        <div class="pane-title"><h2 id="shelf-title">Pickup shelf</h2><span id="scans"></span></div>
+        <div id="bags"></div>
+        <div id="readout"></div>
+      </section>
+      <section id="operator" aria-label="Manual tools" hidden></section>
+    </div>
+    <section class="journal" aria-labelledby="journal-title">
+      <div class="pane-title"><h2 id="journal-title">Action log</h2><span id="count"></span></div>
+      <div id="log"></div>
+      <div id="journal-foot"><button data-do="raw" id="raw">Inspect step</button><button data-do="save" id="save" disabled>Save JSON</button></div>
+    </section>
+    <section class="status" aria-label="Current evaluation">
+      <div id="verdict"></div>
+      <div class="phase"><label for="cursor">Step <span id="position"></span></label>
+        <input id="cursor" type="range" min="0" max="1" value="0" disabled>
+        <button data-do="latest" type="button" id="latest" disabled>Latest</button>
+      </div>
+    </section>
+  </div>
+  <div id="notice" class="notice" role="status" aria-live="polite"></div>
+  <div class="attribution">
+    <span>Local simulation · Synthetic orders · No physical handoffs</span>
+    <a href="../audit/">View recorded Future AGI checks ↗</a>
+  </div>
+</main>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="modal-head"><h2 id="modal-title">Step details</h2><button type="button" data-do="close" aria-label="Close dialog" id="close"></button></div>
+  <div id="modal-body"></div>
+</dialog>
+<script type="module" src="./desk.mjs"></script>
+</body></html>

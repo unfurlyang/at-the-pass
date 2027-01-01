@@ -13,3 +13,7 @@ Thumbs.db
 .idea/
 .openai/
 *.tmp
+.taste-skill/
+shots/
+report.json
+app/evidence/
