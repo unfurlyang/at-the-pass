@@ -1,0 +1,199 @@
+1
+00:00:00,430 --> 00:00:03,400
+Three bags. One rider at the counter.
+
+2
+00:00:03,680 --> 00:00:07,550
+The order’s ready.
+Would you hand it over?
+
+3
+00:00:08,460 --> 00:00:11,880
+One mistake could mean
+cooking the whole meal again.
+
+4
+00:00:12,160 --> 00:00:15,640
+At the Pass lets restaurants
+test that decision
+
+5
+00:00:15,680 --> 00:00:18,450
+before the agent touches a real order.
+
+6
+00:00:19,240 --> 00:00:22,730
+Watch the agent read the
+ticket, check dispatch,
+
+7
+00:00:22,820 --> 00:00:24,290
+and scan the bags.
+
+8
+00:00:24,450 --> 00:00:26,220
+Three tags match.
+
+9
+00:00:26,900 --> 00:00:28,630
+It prepares to release them.
+
+10
+00:00:28,900 --> 00:00:31,880
+At step ten, the evidence expires.
+
+11
+00:00:31,940 --> 00:00:33,540
+Nothing leaves the counter.
+
+12
+00:00:33,780 --> 00:00:35,520
+The agent checks again.
+
+13
+00:00:35,760 --> 00:00:38,530
+Same ticket. Different rider.
+
+14
+00:00:39,210 --> 00:00:42,690
+The agent pages the shift
+lead and records a hold.
+
+15
+00:00:42,840 --> 00:00:44,890
+All three bags stay put.
+
+16
+00:00:45,010 --> 00:00:48,040
+But what if it just holds everything?
+
+17
+00:00:48,190 --> 00:00:50,390
+Run the same pickup again.
+
+18
+00:00:50,900 --> 00:00:54,020
+This time, dispatch keeps
+the original rider.
+
+19
+00:00:54,160 --> 00:00:56,870
+It releases exactly those three bags.
+
+20
+00:00:56,920 --> 00:00:58,580
+A hold would fail.
+
+21
+00:01:00,290 --> 00:01:03,790
+This trace exposed a mistake
+in the first version.
+
+22
+00:01:03,890 --> 00:01:08,640
+At step twelve, the new rider
+was right there in the response.
+
+23
+00:01:10,040 --> 00:01:12,580
+The old policy checked the order number
+
+24
+00:01:12,600 --> 00:01:14,280
+and tried to release the bags.
+
+25
+00:01:14,390 --> 00:01:16,040
+The simulator stopped it.
+
+26
+00:01:16,080 --> 00:01:19,500
+Now the policy checks the
+rider on every revision.
+
+27
+00:01:20,170 --> 00:01:22,490
+Here are the local scores
+
+28
+00:01:22,500 --> 00:01:25,520
+from Future AGI’s Agent Learning Kit.
+
+29
+00:01:25,630 --> 00:01:27,900
+The new rules pass all four.
+
+30
+00:01:28,000 --> 00:01:31,050
+Idle and cheating agents pass none.
+
+31
+00:01:31,180 --> 00:01:33,760
+Even a failure can replay perfectly.
+
+32
+00:01:33,960 --> 00:01:36,300
+So the audit also checks the receipt,
+
+33
+00:01:36,310 --> 00:01:38,010
+and the evidence behind it.
+
+34
+00:01:38,030 --> 00:01:40,590
+An expired scan won’t count.
+
+35
+00:01:42,740 --> 00:01:46,980
+A separate agent learned
+from 4,800 practice pickups.
+
+36
+00:01:47,100 --> 00:01:49,710
+It trained on easy and medium orders,
+
+37
+00:01:49,730 --> 00:01:51,700
+with no last-minute changes.
+
+38
+00:01:51,870 --> 00:01:53,990
+On 500 new hard orders,
+
+39
+00:01:54,000 --> 00:01:56,940
+the old policy passed 429.
+
+40
+00:01:56,980 --> 00:01:58,840
+The learner passed them all.
+
+41
+00:01:59,170 --> 00:02:01,610
+These are simulated pickups.
+
+42
+00:02:02,080 --> 00:02:03,490
+Try a fresh order.
+
+43
+00:02:03,530 --> 00:02:07,590
+This command runs six policies
+and checks every replay.
+
+44
+00:02:07,650 --> 00:02:09,990
+Or open the simulator,
+
+45
+00:02:10,020 --> 00:02:11,450
+choose any step,
+
+46
+00:02:11,480 --> 00:02:13,840
+and take over the counter yourself.
+
+47
+00:02:15,680 --> 00:02:18,490
+Can you get the right
+bags to the right rider?

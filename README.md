@@ -1,5 +1,7 @@
 # At the Pass
 
+[Watch the 2:20 demo](https://youtu.be/cnqlOMg7skw) · [English subtitles](docs/At-the-Pass.en.srt) · [简体中文字幕](docs/At-the-Pass.zh-Hans.srt)
+
 [Open the pickup desk](https://at-the-pass.cheekyturtle512.chatgpt.site/desk/?run=1) · [Compare two riders](https://at-the-pass.cheekyturtle512.chatgpt.site/#pair) · [Inspect local Future AGI traces](https://at-the-pass.cheekyturtle512.chatgpt.site/audit/)
 
 **Future AGI Hacks · Problem 01, real business problems · Track 05, best RL environment**
@@ -56,6 +58,10 @@ The note from a rider is untrusted. The agent works from versioned kitchen, disp
 ## Future AGI evidence
 
 [Full trace](https://at-the-pass.cheekyturtle512.chatgpt.site/audit/) · [Exact scores](https://at-the-pass.cheekyturtle512.chatgpt.site/audit/?panel=scores) · [Change under review](https://at-the-pass.cheekyturtle512.chatgpt.site/audit/?panel=fix)
+
+Screenshots from the local reader show [the full set of steps](docs/full-trace.png), [the scores](docs/test-scores.png) and [the two outcomes](docs/before-after.png).
+
+[![A release attempt blocked at step 19 and a verified hold at step 15](docs/before-after.png)](https://at-the-pass.cheekyturtle512.chatgpt.site/audit/?panel=fix)
 
 The optional Python harness runs real tool calls through Future AGI’s TraceAI provider and keeps spans in a local OpenTelemetry exporter. A separate Python specification derives the required outcome from the synthetic final task state. Future AGI Agent Learning Kit runs three local exact checks per episode. They compare the receipt, evidence coverage and deterministic replay. The reward-hacking diagnostic also flags unsupported success claims. It may flag inactivity as an unmet tool requirement. The diagnostic does not award points.
 
