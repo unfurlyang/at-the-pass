@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="sharp" data-buttons="solid" data-ground="sky" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>At the Pass · Restaurant pickup tests for AI agents</title>
+<meta name="description" content="Run the same restaurant order twice, change the rider and see whether an agent still hands over the bags.">
+<meta name="site-kind" content="software"><meta name="page-type" content="software">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="At the Pass · Pickup tests for AI agents">
+<meta property="og:description" content="The kitchen ticket stays the same. The driver changes. Train and test an agent with synthetic orders and replayable receipts.">
+<meta property="og:image" content="https://at-the-pass.cheekyturtle512.chatgpt.site/share.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://at-the-pass.cheekyturtle512.chatgpt.site/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/mono400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/base.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/moments/pinned-chapters/moment.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="art.css">
+<link rel="stylesheet" href="home.css">
+<script>document.documentElement.classList.add('m-enter','mo-js');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700);setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/pinned-chapters/moment.js">
+<link rel="modulepreload" href="session.mjs">
+</head>
+<body class="bg-paper">
+<!-- Software. Triptych from live receipts, white-link-blue, Plex, sharp, sky. No photos for a menu panel, so nav-centre. Footer-columns, close-type, surface-pairs, solid, initial. Pinned chapters, still fluted glass. -->
+<header class="nav nav--centre">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top"><img src="favicon.svg" alt="" height="23" width="23">At the Pass</a>
+    <nav class="nav__links" aria-label="Main">
+      <div class="nav__item"><a class="nav__link" href="#pair">Comparison</a></div>
+      <div class="nav__item"><a class="nav__link" href="#proof">Trace</a></div>
+      <div class="nav__item"><a class="nav__link" href="#scores">Results</a></div>
+      <div class="nav__item"><a class="nav__link" href="#questions">Protocol</a></div>
+    </nav>
+    <div class="nav__actions"><a class="btn btn--primary" href="desk/?run=1">Run the agent</a></div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="span-3">
+        <h1 id="hero-h">Pickup tests for AI agents</h1>
+        <p class="hero__lead">Dispatch changes the rider at the last second. Can an agent check the order and protect the handoff in 25 steps?</p>
+      </div>
+      <div id="illustration" class="ly-collage span-6 start-4" role="img" aria-label="Synthetic pickup P887. The kitchen ticket stays the same while dispatch switches riders. The agent holds the bags.">
+        <div class="ly-collage__set is-on"></div>
+        <div class="ly-collage__set" aria-hidden="true"></div>
+        <div class="ly-collage__set" aria-hidden="true"></div>
+        <noscript><p>Start the simulator with JavaScript or run the code locally using Node.</p></noscript>
+      </div>
+      <div class="span-3 start-10 hero__cta"><a class="btn btn--primary" href="desk/?run=1">Run the agent</a></div>
+    </div></div>
+  </section>
+  <section class="section" id="pair" aria-labelledby="pair-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <h2 class="span-5" id="pair-h">Pickup comparison</h2>
+        <div class="span-6 start-7">
+          <p class="t-lead">Run the same pickup twice. Dispatch changes the rider in the second run.</p>
+          <a class="link" href="desk/?agent=manual&amp;task=hard">Try a pickup yourself</a>
+        </div>
+      </div>
+      <div id="twins" class="app ui fill" role="group" aria-label="Paired pickup experiments">
+        <div class="pair-tools">
+          <label for="pair-agent">Operator <select id="pair-agent"></select></label>
+          <button id="new-pair" type="button">Try another</button>
+          <span id="pair-info" class="mono"></span>
+        </div>
+        <div class="sides">
+          <div class="app__pane app__pane--list">
+            <div class="timeline-head">Action history</div>
+            <div id="times"></div>
+          </div>
+          <div class="app__pane app__pane--open">
+            <div id="pair-summary" aria-live="polite"></div>
+            <div id="twins-body"></div>
+          </div>
+        </div>
+        <div class="pair-foot">
+          <button id="compare-start" type="button">First step</button>
+          <button id="compare-change" type="button">Rider check</button>
+          <button id="compare-end" type="button">Final receipts</button>
+          <a id="repeat" class="link" href="desk/?run=1">Replay pickup</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section ground-surface" id="proof" style="--h: 2" data-moment="pinned-chapters" aria-labelledby="proof-h">
+    <div class="wrap mo-pc__grid">
+      <div class="mo-pc__text">
+        <h2 id="proof-h">Dispatch trace</h2>
+        <ol class="mo-pc__steps">
+          <li class="mo-pc__step">
+            <h3>Step 10 · The order refreshes</h3>
+            <p>The agent has staged three bags. The register pauses the handoff and expires all previous scans.</p>
+            <figure class="mo-pc__visual" id="window-a"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Step 12 · Dispatch changes</h3>
+            <p>The kitchen still shows the same ticket. The first policy checks only the order ID and misses the new rider.</p>
+            <figure class="mo-pc__visual" id="window-b"></figure>
+          </li>
+          <li class="mo-pc__step">
+            <h3>Step 13 · The agent calls a lead</h3>
+            <p>The revised agent compares rider IDs. It opens a case and keeps the bags on the shelf for human review.</p>
+            <figure class="mo-pc__visual" id="window-c"></figure>
+          </li>
+        </ol>
+        <a class="link" href="audit/?panel=fix">See both Future AGI traces</a>
+      </div>
+      <div class="mo-pc__visuals frame" data-visual><div class="glass" data-fx="fluted-glass" aria-hidden="true"></div></div>
+    </div>
+  </section>
+  <section class="section" id="scores" aria-labelledby="scores-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="scores-h">Results on 500 new orders</h2>
+        <p>The Q learner trained on 4,800 easy and medium pickups. It first encountered late changes during these tests.</p>
+      </div>
+      <div class="bench" role="region" aria-label="Measured and live policy results">
+        <div class="trial-head">
+          <div class="range-mode"><button id="recorded" type="button" aria-pressed="true">500 orders</button><button type="button" id="fresh">Try a new order</button></div>
+          <span id="range" class="mono">Seeds 900001–900500</span>
+        </div>
+        <div id="table" aria-live="polite"></div>
+        <div class="trial-tail"><p id="scope">Each result counts verified receipts on the same 500 synthetic orders. A blocked attempt earns no credit.</p><a class="link" href="audit/?panel=scores">See evals</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="questions" aria-labelledby="questions-h">
+    <div class="wrap">
+      <div class="grid grid--top">
+        <div class="span-5"><h2 id="questions-h">The agent protocol</h2>
+        <p class="t-lead question-lead">Run a fresh order with Node.js 22 or newer.</p>
+        <div class="terminal" id="console" role="group" aria-label="Node command and its live receipt check"></div>
+        <a class="link" href="https://github.com/unfurlyang/at-the-pass">Get the code on GitHub</a></div>
+        <div class="span-6 start-7 faq">
+          <div class="faq__item"><h3>Who uses the simulator?</h3><p>Restaurant teams can test pickup rules before a mistake costs a second delivery.</p></div>
+          <div class="faq__item"><h3>What earns a pickup reward?</h3><p>One verified receipt and the right change in shelf stock.</p></div>
+          <div class="faq__item"><h3>Can an agent hold every order?</h3><p>Only a justified hold with a matching lead case earns credit.</p></div>
+          <div class="faq__item"><h3>How do I connect my agent?</h3><p>Send one JSON action per line to <code>node cli.mjs step</code>.</p></div>
+          <div class="faq__item"><h3>Where do the orders come from?</h3><p>All records are synthetic and generated locally.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head"><h2 id="close-h">Try the next pickup</h2><p>Take over at any step and see whether your decision earns a receipt.</p></div>
+      <a class="btn btn--primary btn--xl btn--wide" href="desk/?run=1">Run the agent<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4"><a class="nav__logo" href="#top"><img src="favicon.svg" alt="" height="23" width="23">At the Pass</a><p class="footer__lede">Restaurant pickup simulator</p></div>
+        <div class="span-2 footer__col"><h3>Comparison</h3><ul><li><a href="#pair">Paired orders</a></li><li><a href="desk/">Simulator</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Trace</h3><ul><li><a href="audit/">TraceAI</a></li><li><a href="audit/?panel=scores">Local evals</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Results</h3><ul><li><a href="https://github.com/unfurlyang/at-the-pass/blob/main/docs/learning.md">Training</a></li><li><a href="evidence/heldout.json">Raw scores</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Protocol</h3><ul><li><a href="https://github.com/unfurlyang/at-the-pass/blob/main/docs/protocol.md">Tool rules</a></li><li><a href="https://github.com/unfurlyang/at-the-pass/blob/main/examples/agent.py">Python client</a></li></ul></div>
+      </div>
+      <div class="footer__legal"><span>© 2027 unfurlyang</span><span>Future AGI Hacks · Track 05</span></div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="home.mjs"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
+</body></html>
