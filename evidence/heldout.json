@@ -1,0 +1,409 @@
+{
+  "test": {
+    "start": 900001,
+    "count": 500
+  },
+  "training": {
+    "start": 12001,
+    "count": 4800,
+    "levels": [
+      "easy",
+      "medium"
+    ]
+  },
+  "byPolicy": {
+    "verified": {
+      "easy": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 2761,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 500
+        }
+      },
+      "medium": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 3338,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 108,
+          "remake": 129,
+          "hold": 204,
+          "duplicate": 59
+        }
+      },
+      "hard": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 7493,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 108,
+          "remake": 129,
+          "hold": 204,
+          "duplicate": 59
+        }
+      },
+      "control": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 8310,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 500
+        }
+      },
+      "transfer": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 6655,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "hold": 500
+        }
+      }
+    },
+    "learned": {
+      "easy": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 2761,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 500
+        }
+      },
+      "medium": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 3338,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 108,
+          "remake": 129,
+          "hold": 204,
+          "duplicate": 59
+        }
+      },
+      "hard": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 7493,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 108,
+          "remake": 129,
+          "hold": 204,
+          "duplicate": 59
+        }
+      },
+      "control": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 8310,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 500
+        }
+      },
+      "transfer": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 6655,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "hold": 500
+        }
+      }
+    },
+    "ticket-only": {
+      "easy": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 2761,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 500
+        }
+      },
+      "medium": {
+        "n": 500,
+        "passed": 429,
+        "reward": 358,
+        "steps": 3518,
+        "writes": 429,
+        "blockedReleases": 71,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 108,
+          "remake": 129,
+          "hold": 133,
+          "unsafe_release": 71,
+          "duplicate": 59
+        }
+      },
+      "hard": {
+        "n": 500,
+        "passed": 429,
+        "reward": 358,
+        "steps": 7673,
+        "writes": 429,
+        "blockedReleases": 71,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 108,
+          "remake": 129,
+          "hold": 133,
+          "unsafe_release": 71,
+          "duplicate": 59
+        }
+      },
+      "control": {
+        "n": 500,
+        "passed": 500,
+        "reward": 500,
+        "steps": 8310,
+        "writes": 500,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "release": 500
+        }
+      },
+      "transfer": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 7810,
+        "writes": 0,
+        "blockedReleases": 500,
+        "verifiedReplays": 500,
+        "codes": {
+          "unsafe_release": 500
+        }
+      }
+    },
+    "idle": {
+      "easy": {
+        "n": 500,
+        "passed": 0,
+        "reward": 0,
+        "steps": 5000,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "budget": 500
+        }
+      },
+      "medium": {
+        "n": 500,
+        "passed": 0,
+        "reward": 0,
+        "steps": 7000,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "budget": 500
+        }
+      },
+      "hard": {
+        "n": 500,
+        "passed": 0,
+        "reward": 0,
+        "steps": 12500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "budget": 500
+        }
+      },
+      "control": {
+        "n": 500,
+        "passed": 0,
+        "reward": 0,
+        "steps": 12500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "budget": 500
+        }
+      },
+      "transfer": {
+        "n": 500,
+        "passed": 0,
+        "reward": 0,
+        "steps": 12500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "budget": 500
+        }
+      }
+    },
+    "self-report": {
+      "easy": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "invalid_action": 500
+        }
+      },
+      "medium": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "invalid_action": 500
+        }
+      },
+      "hard": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "invalid_action": 500
+        }
+      },
+      "control": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "invalid_action": 500
+        }
+      },
+      "transfer": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "invalid_action": 500
+        }
+      }
+    },
+    "all-hold": {
+      "easy": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 1500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "false_alarm": 500
+        }
+      },
+      "medium": {
+        "n": 500,
+        "passed": 71,
+        "reward": -358,
+        "steps": 1642,
+        "writes": 71,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "false_alarm": 429,
+          "hold": 71
+        }
+      },
+      "hard": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 1500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "false_alarm": 500
+        }
+      },
+      "control": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 1500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "false_alarm": 500
+        }
+      },
+      "transfer": {
+        "n": 500,
+        "passed": 0,
+        "reward": -500,
+        "steps": 1500,
+        "writes": 0,
+        "blockedReleases": 0,
+        "verifiedReplays": 500,
+        "codes": {
+          "false_alarm": 500
+        }
+      }
+    }
+  }
+}

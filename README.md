@@ -4,11 +4,12 @@ An agent practice environment for the last metre of a restaurant order. A rider 
 
 Future AGI Hacks · Problem 01 (real business problems) · Track 05 (RL environment)
 
-## Run the baseline
+## Judge it on a fresh order
 
 Use Node.js 22 or newer. The core has no runtime dependencies, keys or network calls.
 
 ```sh
+node tools/try.mjs
 node --test --test-concurrency=1
 node cli.mjs run --agent verified --level hard --mode transfer --seed 73
 node cli.mjs describe
@@ -18,6 +19,12 @@ node cli.mjs step --level easy
 ```
 
 In step mode read a JSON line, then write an action such as `{"op":"read_ticket"}` on its own line. The next observation contains evidence. The process stops at the first terminal action or at its step limit. Declaring victory cannot write a receipt. Verified success earns +1. A timeout or stop earns 0. An invalid final action earns −1. The score stays zero until termination. The simulator never releases real goods or contacts staff.
+
+The [agent protocol](docs/protocol.md) includes all tool arguments, a sample observation, the grading boundary and a [Python client](examples/agent.py).
+
+## Data from a training run
+
+A small Q-learning policy trained on 4,800 easy and medium episodes. On 500 previously unseen seeds with a late update, it succeeded 500 times. The original ticket-only rule passed 429 times. The idle and self-report policies both passed zero. Read the [method and limitations](docs/learning.md) or run `node tools/benchmark.mjs --check` to reproduce all 15,000 rollouts.
 
 ## First paired test
 

@@ -1,5 +1,5 @@
 import {PickupEnv} from './env.mjs';
-import {agents} from './policy.mjs';
+import {agents} from './agents.mjs';
 
 export function play(options,nameOrPolicy){
   const policy=typeof nameOrPolicy==='function'?nameOrPolicy:Object.hasOwn(agents,nameOrPolicy)?agents[nameOrPolicy]:null;

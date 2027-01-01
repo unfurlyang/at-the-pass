@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 import {createInterface} from 'node:readline';
 import {PickupEnv,verifyReplay} from './app/logic/env.mjs';
 import {POLICY,ACTIONS,DECISIONS} from './app/logic/rules.mjs';
-import {agents} from './app/logic/policy.mjs';
+import {agents} from './app/logic/agents.mjs';
 import {play} from './app/logic/run.mjs';
 
 const write=x=>process.stdout.write(JSON.stringify(x)+'\n');

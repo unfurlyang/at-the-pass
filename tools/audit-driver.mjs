@@ -2,7 +2,7 @@
 // Use "node cli.mjs step" for external agents instead.
 import {createInterface} from 'node:readline';
 import {PickupEnv,verifyReplay} from '../app/logic/env.mjs';
-import {agents} from '../app/logic/policy.mjs';
+import {agents} from '../app/logic/agents.mjs';
 const write=o=>process.stdout.write(JSON.stringify(o)+'\n');
 const rl=createInterface({input:process.stdin,crlfDelay:Infinity});
 let env,policy,pending;
